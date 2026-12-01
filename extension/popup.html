@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Clic Giusto</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="mark" aria-hidden="true"><i></i><i></i><i class="on"></i></span>
+      <strong>Clic Giusto</strong>
+      <span id="page-domain" class="domain"></span>
+    </header>
+
+    <section id="out" aria-live="polite"></section>
+
+    <form id="form">
+      <input id="q" autocomplete="off" placeholder="Link, annuncio o farmaco" aria-label="Cosa vuoi controllare" />
+      <button type="button" id="shot" class="icon" title="Screenshot di questa scheda" aria-label="Screenshot di questa scheda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 015.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z" /><circle cx="12" cy="13" r="3.2" /></svg>
+      </button>
+      <button type="submit" id="go" class="icon go" title="Verifica" aria-label="Verifica">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+      </button>
+    </form>
+
+    <footer>Fonti: Ministero della Salute · AIFA — non è un servizio diagnostico, in emergenza 112</footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans);
+
+  --color-ink: #0b1220;
+  --color-ink-soft: #4a5468;
+  --color-ink-mute: #7a8396;
+  --color-paper: #f4f6fa;
+  --color-card: #ffffff;
+  --color-line: rgb(11 18 32 / 0.08);
+  --color-accent: #1f56f5;
+  --color-go: #0f9d58;
+  --color-wait: #d98e00;
+  --color-stop: #e0352b;
+}
+
+html {
+  font-size: 17px;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 768px) {
+  html { font-size: 18px; }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Dotted grid + soft sky glow, inspired by the references */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 50% -6rem, rgb(120 170 255 / 0.38), transparent 70%),
+    radial-gradient(30rem 20rem at 8% 18rem, rgb(170 205 255 / 0.35), transparent 70%),
+    radial-gradient(34rem 22rem at 96% 12rem, rgb(190 220 255 / 0.4), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(11 18 32 / 0.09) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--color-paper);
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 10px 30px -12px rgb(30 60 140 / 0.25),
+    0 2px 6px -2px rgb(11 18 32 / 0.08);
+}
+
+.card-shadow {
+  box-shadow:
+    0 1px 0 rgb(255 255 255) inset,
+    0 30px 60px -30px rgb(30 60 140 / 0.35),
+    0 12px 24px -16px rgb(11 18 32 / 0.18),
+    0 0 0 1px rgb(11 18 32 / 0.06);
+}
+
+.lamp-glow-go { box-shadow: 0 0 0 4px rgb(15 157 88 / 0.15), 0 0 28px 6px rgb(15 157 88 / 0.55); }
+.lamp-glow-wait { box-shadow: 0 0 0 4px rgb(217 142 0 / 0.15), 0 0 28px 6px rgb(217 142 0 / 0.55); }
+.lamp-glow-stop { box-shadow: 0 0 0 4px rgb(224 53 43 / 0.15), 0 0 28px 6px rgb(224 53 43 / 0.55); }
+
+@keyframes float-a { 0%,100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
+.float { animation: float-a 6s ease-in-out infinite; }
+.float-slow { animation: float-a 8s ease-in-out infinite; animation-delay: -2s; }
+
+@keyframes scan { 0% { top: 0%; } 50% { top: calc(100% - 3px); } 100% { top: 0%; } }
+.scanline { animation: scan 2.2s ease-in-out infinite; }
+
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.flow { stroke-dasharray: 4 6; animation: flow 1.6s linear infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.engine-ring { animation: spin-slow 6s linear infinite; }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .float-slow, .scanline, .flow, .engine-ring { animation: none; }
+}
+
+/* Quiet, grey basemap so the pharmacy dots carry the colour */
+.leaflet-tile-pane { filter: grayscale(1) contrast(0.9) brightness(1.08); }
+.leaflet-container { font-family: var(--font-sans), system-ui, sans-serif; background: #eef1f6; }
+.leaflet-popup-content-wrapper { border-radius: 16px; box-shadow: 0 18px 40px -16px rgb(11 18 32 / 0.45); }
